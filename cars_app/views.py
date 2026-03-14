@@ -5,6 +5,7 @@ from .models import UserProfile, AppUser, Advertisement, Car, CarModel
 from .serializers import UserProfileSerializer, AppUserSerializer, AdvertisementSerializer, CarSerializer, CarModelSerializer
 from django.core.serializers import serialize
 
+
 class AllUsers(APIView):
     def get(self, request):
         all_users = UserProfile.objects.all()
@@ -34,4 +35,5 @@ class CarModelView(APIView):
         all_users = CarModel.objects.all()
         serializer = CarModelSerializer(all_users, many=True)
         return Response(serializer.data)
+
 
